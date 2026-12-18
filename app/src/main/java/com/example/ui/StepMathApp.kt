@@ -250,6 +250,7 @@ fun StepMathApp(
                             isExpanded = isExpanded,
                             onOpenSession = viewModel::openSavedWorksheet,
                             onDeleteSession = viewModel::deleteSavedWorksheet,
+                            onGeneratePractice = viewModel::generatePracticeFromProblem,
                             onGoToSolve = { viewModel.selectTab(AppTab.SOLVE) }
                         )
                     }

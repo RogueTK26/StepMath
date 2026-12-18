@@ -25,4 +25,16 @@
     <string name="cd_prev_problem">Previous problem</string>
     <string name="cd_next_problem">Next problem</string>
     <string name="cd_delete_session">Delete saved session</string>
+    <string name="cd_scanned_thumbnail">Thumbnail of scanned math sheet</string>
+    <string name="cd_scanned_full_preview">Full preview of scanned math sheet</string>
+    <string name="history_search_hint">Search scanned problems, subjects, or answers</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_scanned">Scanned Photos</string>
+    <string name="history_filter_typed">Typed</string>
+    <string name="history_badge_scanned">Scanned Photo</string>
+    <string name="history_badge_typed">Typed Problem</string>
+    <string name="history_show_work">View Work</string>
+    <string name="history_hide_work">Hide Work</string>
+    <string name="history_open_worksheet">Open in Worksheet</string>
+    <string name="history_no_matches">No matching history entries</string>
 </resources>

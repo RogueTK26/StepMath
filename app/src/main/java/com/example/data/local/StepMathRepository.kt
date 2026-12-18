@@ -131,7 +131,16 @@ class StepMathRepository(
     }
 
     suspend fun deleteWorksheet(worksheetId: Long) {
+        val imagePath = dao.getImagePathByWorksheetId(worksheetId)
         dao.deleteWorksheetById(worksheetId)
+        if (!imagePath.isNullOrBlank()) {
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    val file = File(imagePath)
+                    if (file.exists()) file.delete()
+                }
+            }
+        }
     }
 
     suspend fun deletePracticeProblem(practiceId: Long) {

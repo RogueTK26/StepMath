@@ -139,6 +139,9 @@ interface StepMathDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPracticeProblem(practice: PracticeEntity): Long
 
+    @Query("SELECT imagePath FROM worksheet_sessions WHERE id = :worksheetId LIMIT 1")
+    suspend fun getImagePathByWorksheetId(worksheetId: Long): String?
+
     @Query("DELETE FROM worksheet_sessions WHERE id = :worksheetId")
     suspend fun deleteWorksheetById(worksheetId: Long)
 
