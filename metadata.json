@@ -1,0 +1,6 @@
+{
+  "name": "StepMath",
+  "description": "Photo math solver with step-by-step explanations, multi-problem worksheet support, and adaptive practice problem generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

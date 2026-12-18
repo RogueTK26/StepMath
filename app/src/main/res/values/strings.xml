@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">StepMath</string>
+    <string name="nav_solve">Solve</string>
+    <string name="nav_worksheet">Worksheet</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_history">History</string>
+    <string name="hero_title">Scan, Understand &amp; Master Every Step</string>
+    <string name="hero_subtitle">Pre-K to Calculus &amp; College Algebra — full explanations, multi-problem sheets, and adaptive practice.</string>
+    <string name="action_take_photo">Camera</string>
+    <string name="action_upload_photo">Upload Photo</string>
+    <string name="action_solve_equation">Solve Equation</string>
+    <string name="action_solve_all">Solve All (L → R, Top → Bottom)</string>
+    <string name="action_solve_selected">Solve Selected</string>
+    <string name="action_similar_problem">Similar Problem</string>
+    <string name="action_challenge_mode">Challenge Mode</string>
+    <string name="action_reveal_solution">Reveal Solution</string>
+    <string name="action_hide_solution">Hide Solution</string>
+    <string name="action_retry">Retry</string>
+    <string name="label_grade_level">Learning Level</string>
+    <string name="label_equation_hint">Type or edit any math problem (e.g., 4 + 4, 2x + 5 = 13, ∫ x² dx)</string>
+    <string name="cd_math_hero">Geometric parabola and coordinate illustration</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_capture_shutter">Capture math problem photo</string>
+    <string name="cd_close_camera">Close camera</string>
+    <string name="cd_prev_problem">Previous problem</string>
+    <string name="cd_next_problem">Next problem</string>
+    <string name="cd_delete_session">Delete saved session</string>
+</resources>

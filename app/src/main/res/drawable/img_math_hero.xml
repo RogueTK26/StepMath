@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="160">
+    <!-- Warm academic studio gradient backdrop -->
+    <path android:pathData="M0,0h320v160h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="160"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#0F172A"
+                    android:offset="0.0" />
+                <item
+                    android:color="#1E3A8A"
+                    android:offset="0.6" />
+                <item
+                    android:color="#1D4ED8"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle coordinate grid lines -->
+    <path
+        android:pathData="M0,40 L320,40 M0,80 L320,80 M0,120 L320,120 M64,0 L64,160 M128,0 L128,160 M192,0 L192,160 M256,0 L256,160"
+        android:strokeWidth="0.7"
+        android:strokeColor="#22FFFFFF" />
+    <!-- Smooth parabola curve -->
+    <path
+        android:pathData="M24,132 Q112,18 200,132"
+        android:strokeWidth="3"
+        android:strokeColor="#60A5FA"
+        android:strokeLineCap="round" />
+    <!-- Tangential golden line & geometric triangle -->
+    <path
+        android:pathData="M188,124 L276,124 L276,48 Z"
+        android:fillColor="#1FF59E0B"
+        android:strokeWidth="2.2"
+        android:strokeColor="#F59E0B" />
+    <!-- Step-by-step highlight nodes -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M112,75 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M276,48 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- Camera scan frame accent -->
+    <path
+        android:pathData="M22,30 L22,18 L34,18 M286,18 L298,18 L298,30 M22,130 L22,142 L34,142 M286,142 L298,142 L298,130"
+        android:strokeWidth="2.5"
+        android:strokeColor="#93C5FD"
+        android:strokeLineCap="round" />
+</vector>

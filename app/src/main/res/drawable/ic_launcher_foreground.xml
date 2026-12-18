@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold rounded square root / step emblem within 66dp safe zone (21..87) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,56 L36,56 L44,72 L55,34 L79,34 L79,41 L60,41 L47,80 L40,80 L32,62 L29,62 Z" />
+    <!-- Golden amber step bars representing multi-step solution -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M58,50 L78,50 L78,56 L58,56 Z M58,61 L74,61 L74,67 L58,67 Z M58,72 L70,72 L70,78 L58,78 Z" />
+</vector>
