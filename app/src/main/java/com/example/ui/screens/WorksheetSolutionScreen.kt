@@ -58,6 +58,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -325,10 +326,15 @@ private fun WorksheetBoundingBoxPreview(
             }
         }
 
+        val density = LocalDensity.current
+        val badgeTouchPx = with(density) { 48.dp.toPx() }
+        val maxXPx = (widthPx - badgeTouchPx).roundToInt().coerceAtLeast(0)
+        val maxYPx = (heightPx - badgeTouchPx).roundToInt().coerceAtLeast(0)
+
         problems.forEachIndexed { idx, item ->
             val isSelected = idx == selectedIndex
-            val xPx = ((item.box.left / 1000f) * widthPx).roundToInt().coerceAtLeast(4)
-            val yPx = ((item.box.top / 1000f) * heightPx).roundToInt().coerceAtLeast(4)
+            val xPx = ((item.box.left / 1000f) * widthPx).roundToInt().coerceIn(0, maxXPx)
+            val yPx = ((item.box.top / 1000f) * heightPx).roundToInt().coerceIn(0, maxYPx)
             Box(
                 modifier = Modifier
                     .offset { IntOffset(xPx, yPx) }

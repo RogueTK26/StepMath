@@ -1,10 +1,24 @@
 package com.example
 
 import android.content.Context
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.local.StepMathJsonCodec
+import com.example.data.model.GradeBand
+import com.example.data.model.MathProblemItem
+import com.example.data.model.NormalizedBox
 import com.example.data.model.SolutionStep
+import com.example.data.model.WorksheetSession
+import com.example.ui.StepMathUiState
+import com.example.ui.screens.SolveHomeScreen
+import com.example.ui.screens.WorksheetSolutionScreen
+import com.example.ui.theme.StepMathTheme
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -13,6 +27,9 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class ExampleRobolectricTest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
 
     @Test
     fun `read app name string from context`() {
@@ -40,5 +57,91 @@ class ExampleRobolectricTest {
         val encoded = StepMathJsonCodec.encodeSteps(steps)
         val decoded = StepMathJsonCodec.decodeSteps(encoded)
         assertEquals(steps, decoded)
+    }
+
+    @Test
+    fun `solve home screen renders primary actions`() {
+        composeTestRule.setContent {
+            StepMathTheme {
+                SolveHomeScreen(
+                    state = StepMathUiState(),
+                    isExpanded = false,
+                    onTakePhoto = {},
+                    onUploadPhoto = {},
+                    onEquationChange = {},
+                    onSolveTyped = {},
+                    onGradeBandSelected = {},
+                    onToggleCommonCore = {},
+                    onOpenWorksheet = {}
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("take_photo_button").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("upload_photo_button").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("solve_typed_button").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `multi problem worksheet displays solve all and problem cycler`() {
+        val session = WorksheetSession(
+            id = 1L,
+            title = "Algebra Practice Sheet",
+            imagePath = null,
+            gradeBand = GradeBand.HIGH_SCHOOL,
+            createdAt = 1_700_000_000_000L,
+            problems = listOf(
+                MathProblemItem(
+                    id = 10L,
+                    worksheetId = 1L,
+                    orderIndex = 1,
+                    box = NormalizedBox(50, 50, 200, 400),
+                    problemText = "4 + 4",
+                    subject = "Arithmetic",
+                    gradeLevel = "Grade 2",
+                    isSolved = true,
+                    steps = listOf(
+                        SolutionStep(1, "4 + 4 = 8", "Combine two groups of 4.", "Doubles Fact")
+                    ),
+                    finalAnswer = "8",
+                    conceptSummary = "Adding equal groups.",
+                    commonCoreNote = "Doubles fact"
+                ),
+                MathProblemItem(
+                    id = 11L,
+                    worksheetId = 1L,
+                    orderIndex = 2,
+                    box = NormalizedBox(50, 500, 200, 900),
+                    problemText = "2x + 6 = 14",
+                    subject = "Algebra",
+                    gradeLevel = "Grade 8",
+                    isSolved = false,
+                    steps = emptyList(),
+                    finalAnswer = "",
+                    conceptSummary = "",
+                    commonCoreNote = ""
+                )
+            )
+        )
+
+        composeTestRule.setContent {
+            StepMathTheme {
+                WorksheetSolutionScreen(
+                    state = StepMathUiState(activeWorksheet = session, selectedProblemIndex = 0),
+                    isExpanded = false,
+                    onSelectProblem = {},
+                    onCycleProblem = {},
+                    onSolveSelected = {},
+                    onSolveAll = {},
+                    onGeneratePractice = { _, _ -> },
+                    onGoToCapture = {}
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("solve_all_problems_button").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("prev_problem_button").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("next_problem_button").performScrollTo().assertIsDisplayed()
+        composeTestRule.onNodeWithText("4 + 4 = 8").performScrollTo().assertIsDisplayed()
     }
 }
